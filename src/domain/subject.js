@@ -8,9 +8,13 @@
 /** Plain words joined by hyphens: the identifier becomes part of an address. */
 const IDENTIFIER = /^[a-z0-9]+(-[a-z0-9]+)*$/
 
+export function isIdentifier(id) {
+  return typeof id === 'string' && IDENTIFIER.test(id)
+}
+
 /** @returns {Subject} */
 export function createSubject({ id, name, courseCount }) {
-  if (typeof id !== 'string' || !IDENTIFIER.test(id)) {
+  if (!isIdentifier(id)) {
     throw new RangeError(`Not a subject identifier: ${id}`)
   }
   if (typeof name !== 'string' || name.trim() === '') {
