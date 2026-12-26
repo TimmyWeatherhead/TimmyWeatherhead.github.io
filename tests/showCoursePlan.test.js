@@ -28,13 +28,12 @@ test('a refused, unknown or damaged catalogue is an error, never a wrong number'
   }
 })
 
-test('the plan is shown with the total and both frames', async () => {
+test('the plan is shown with the total, drawn for any frame', async () => {
   const shown = []
   const catalogue = { subjects: async () => [createSubject({ id: 'a', name: 'A', courseCount: 4 })] }
   assert.equal(await showCoursePlan({ catalogue, view: { show: (p) => shown.push(p) } }), true)
   assert.equal(shown[0].total, 4)
-  assert.equal(shown[0].desktop.length, 1)
-  assert.equal(shown[0].phone.length, 1)
+  assert.equal(shown[0].drawIn({ width: 300, height: 400 }).length, 1)
 })
 
 test('without a catalogue the page keeps its plain list of links', async () => {

@@ -1,14 +1,22 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createSubject } from '../src/domain/subject.js'
-import { DESKTOP_FRAME, PHONE_FRAME, drawCoursePlan } from '../src/domain/coursePlan.js'
+import { ROOM_FOR_A_NAME, drawCoursePlan } from '../src/domain/coursePlan.js'
 
 const subjectsOf = (counts) =>
   counts.map((courseCount, i) => createSubject({ id: `s${i}`, name: `S${i}`, courseCount }))
 const TODAY = [59, 76, 32, 48, 53, 30, 43, 95]
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} is not ${b}`)
 
-for (const [name, frame] of [['desktop', DESKTOP_FRAME], ['phone', PHONE_FRAME]]) {
+const FRAMES = {
+  'small phone': { width: 288, height: 290 },
+  phone: { width: 328, height: 380 },
+  'phone lying down': { width: 608, height: 180 },
+  tablet: { width: 730, height: 720 },
+  desktop: { width: 1180, height: 470 },
+}
+
+for (const [name, frame] of Object.entries(FRAMES)) {
   test(`${name}: each area is proportional to the number of courses`, () => {
     const plan = drawCoursePlan(subjectsOf(TODAY), frame)
     const total = TODAY.reduce((a, b) => a + b)
@@ -33,28 +41,28 @@ for (const [name, frame] of [['desktop', DESKTOP_FRAME], ['phone', PHONE_FRAME]]
 
   test(`${name}: every subject of today has room for its name`, () => {
     for (const { subject, width, height } of drawCoursePlan(subjectsOf(TODAY), frame)) {
-      assert.ok(width * frame.width >= frame.minCellWidth, `${subject.id} is too narrow`)
-      assert.ok(height * frame.height >= frame.minCellHeight, `${subject.id} is too low`)
+      assert.ok(width * frame.width >= ROOM_FOR_A_NAME.width, `${subject.id} is too narrow`)
+      assert.ok(height * frame.height >= ROOM_FOR_A_NAME.height, `${subject.id} is too low`)
     }
   })
 }
 
 test('the largest subject comes first', () => {
-  const plan = drawCoursePlan(subjectsOf(TODAY), DESKTOP_FRAME)
+  const plan = drawCoursePlan(subjectsOf(TODAY), FRAMES.desktop)
   assert.deepEqual(plan.map((c) => c.subject.courseCount), [...TODAY].sort((a, b) => b - a))
 })
 
 test('a subject without any course is left out', () => {
-  assert.equal(drawCoursePlan(subjectsOf([5, 0, 2]), DESKTOP_FRAME).length, 2)
+  assert.equal(drawCoursePlan(subjectsOf([5, 0, 2]), FRAMES.desktop).length, 2)
 })
 
 test('no course at all gives an empty plan', () => {
-  assert.deepEqual(drawCoursePlan([], DESKTOP_FRAME), [])
+  assert.deepEqual(drawCoursePlan([], FRAMES.desktop), [])
 })
 
 test('one more subject still gets its place, and a long list stays quick', () => {
-  assert.equal(drawCoursePlan(subjectsOf([...TODAY, 25]), PHONE_FRAME).length, 9)
+  assert.equal(drawCoursePlan(subjectsOf([...TODAY, 25]), FRAMES.phone).length, 9)
   const started = performance.now()
-  assert.equal(drawCoursePlan(subjectsOf(Array(40).fill(10)), DESKTOP_FRAME).length, 40)
+  assert.equal(drawCoursePlan(subjectsOf(Array(40).fill(10)), FRAMES.desktop).length, 40)
   assert.ok(performance.now() - started < 500)
 })

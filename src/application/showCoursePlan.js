@@ -4,10 +4,12 @@
  *
  * @typedef {import('../domain/subject.js').Subject} Subject
  * @typedef {import('../domain/coursePlan.js').Cell} Cell
+ * @typedef {import('../domain/coursePlan.js').Frame} Frame
  * @typedef {{ subjects(): Promise<Subject[]> }} CourseCatalogue
- * @typedef {{ show(plan: { total: number, desktop: Cell[], phone: Cell[] }): void }} CoursePlanView
+ * @typedef {{ total: number, drawIn(frame: Frame): Cell[] }} CoursePlan
+ * @typedef {{ show(plan: CoursePlan): void }} CoursePlanView
  */
-import { DESKTOP_FRAME, PHONE_FRAME, drawCoursePlan } from '../domain/coursePlan.js'
+import { drawCoursePlan } from '../domain/coursePlan.js'
 import { totalCourses } from '../domain/subject.js'
 
 /**
@@ -25,8 +27,7 @@ export async function showCoursePlan({ catalogue, view }) {
   if (total === 0) return false
   view.show({
     total,
-    desktop: drawCoursePlan(subjects, DESKTOP_FRAME),
-    phone: drawCoursePlan(subjects, PHONE_FRAME),
+    drawIn: (frame) => drawCoursePlan(subjects, frame),
   })
   return true
 }

@@ -5,27 +5,30 @@ const percent = (share) => `${(share * 100).toFixed(4)}%`
 /** @returns {import('../application/showCoursePlan.js').CoursePlanView} */
 export function createCoursePlanView({ list, count, hint }) {
   return {
-    show({ total, desktop, phone }) {
-      const phoneCells = new Map(phone.map((cell) => [cell.subject.id, cell]))
-      list.replaceChildren(
-        ...desktop.map((cell) => drawCell(cell, phoneCells.get(cell.subject.id))),
-      )
-      list.classList.add('plan--proportional')
+    show({ total, drawIn }) {
       count.textContent = `${total} cours`
       hint.hidden = false
+      const first = drawIn(sizeOf(list))
+      const items = new Map(first.map(({ subject }) => [subject.id, drawItem(subject)]))
+      const place = (cells) => cells.forEach((cell) => placeItem(items.get(cell.subject.id), cell))
+      place(first)
+      list.replaceChildren(...items.values())
+      list.classList.add('plan--proportional')
+      // The screen turns, the window changes, the texts above grow: the plan is drawn again.
+      new ResizeObserver(() => place(drawIn(sizeOf(list)))).observe(list)
     },
   }
 }
 
-function drawCell(desktopCell, phoneCell) {
-  const { subject } = desktopCell
+const sizeOf = (list) => ({ width: list.clientWidth, height: list.clientHeight })
+
+function placeItem(item, cell) {
+  for (const side of ['left', 'top', 'width', 'height']) item.style[side] = percent(cell[side])
+}
+
+function drawItem(subject) {
   const item = document.createElement('li')
   item.className = 'plan__cell'
-  for (const [screen, cell] of [['desktop', desktopCell], ['phone', phoneCell]]) {
-    for (const side of ['left', 'top', 'width', 'height']) {
-      item.style.setProperty(`--${screen}-${side}`, percent(cell[side]))
-    }
-  }
 
   const link = document.createElement('a')
   link.className = 'plan__link'
