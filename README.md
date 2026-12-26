@@ -6,6 +6,7 @@ La page servie à <https://timmyweatherhead.github.io/>. Elle montre les matièr
 - **Aucune construction :** GitHub Pages sert les fichiers tels quels, sans dépendance.
 - **Nombres à jour :** la page lit le catalogue du site de cours à chaque visite. S'il ne répond pas, les matières et leurs liens restent affichés, sans les nombres.
 - **Thème partagé :** le thème et la taille du texte sont ceux choisis sur le site de cours.
+- **Application installée :** elle s'ouvre sur cette page et contient aussi le site de cours, qui fournit le manifeste. `sw.js` garde la page sur l'appareil, pour la lire sans réseau. Un fichier ajouté à la page s'ajoute à `src/domain/offlineCopy.js` (un test le vérifie).
 
 ## Organisation
 

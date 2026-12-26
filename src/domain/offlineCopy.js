@@ -1,0 +1,39 @@
+/**
+ * What a device keeps of the home page, to show it without network, in the
+ * installed application for example. The course site keeps its own copies.
+ */
+const COPY_FAMILY = 'accueil-timmy-hors-ligne-'
+export const COPY_NAME = `${COPY_FAMILY}v1`
+
+export const CATALOGUE = '/site-cours/content/catalog.json'
+
+/** Every file the page needs, kept at the first visit. */
+export const HOME_FILES = Object.freeze([
+  '/',
+  '/favicon.svg',
+  '/fonts/inter-latin-wght-normal.woff2',
+  '/styles/page.css',
+  '/src/application/showCoursePlan.js',
+  '/src/domain/coursePlan.js',
+  '/src/domain/displayChoice.js',
+  '/src/domain/subject.js',
+  '/src/infrastructure/browserDisplayStore.js',
+  '/src/infrastructure/offlineWorker.js',
+  '/src/infrastructure/siteCoursCatalogue.js',
+  '/src/ui/coursePlanView.js',
+  '/src/ui/display.js',
+  '/src/ui/main.js',
+])
+
+export function isKeptOffline({ method, url }, site) {
+  const { origin, pathname } = new URL(url)
+  return (
+    method === 'GET' &&
+    origin === site &&
+    (HOME_FILES.includes(pathname) || pathname === CATALOGUE)
+  )
+}
+
+export function isOutdatedCopy(name) {
+  return name.startsWith(COPY_FAMILY) && name !== COPY_NAME
+}
