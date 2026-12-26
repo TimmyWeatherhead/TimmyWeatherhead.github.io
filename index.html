@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr" data-theme="dark" data-text-size="normal">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="same-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Timmy Weatherhead</title>
+    <meta name="description" content="Les cours de Timmy Weatherhead en maths, physique, informatique et mécanique, rangés pour être retrouvés.">
+    <meta name="robots" content="noai, noimageai">
+    <meta name="tdm-reservation" content="1">
+    <link rel="canonical" href="https://timmyweatherhead.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Timmy Weatherhead">
+    <meta property="og:description" content="Les cours de Timmy Weatherhead en maths, physique, informatique et mécanique, rangés pour être retrouvés.">
+    <meta property="og:url" content="https://timmyweatherhead.github.io/">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-wght-normal.woff2" crossorigin>
+    <link rel="stylesheet" href="/styles/page.css">
+    <script type="module" blocking="render" src="/src/ui/display.js"></script>
+    <script type="module" src="/src/ui/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="header band">
+      <a class="header__home" href="/" aria-label="Timmy Weatherhead, accueil">
+        <svg class="header__logo" aria-hidden="true" viewBox="8 8 48 48" width="30" height="30"><path d="M32 11L50.2 21.5V42.5L32 53L13.8 42.5V21.5Z"/><path d="M13.8 21.5L32 32L50.2 21.5M32 32V53"/></svg>
+        <span class="header__name">Timmy <b>Weatherhead</b></span>
+      </a>
+      <nav class="header__nav" aria-label="Principal">
+        <a href="/site-cours/">Cours</a>
+        <a href="#projets">Projets</a>
+        <a href="#qui-je-suis">Qui je suis</a>
+      </nav>
+      <button class="theme-switch" id="theme-switch" type="button" aria-pressed="false" aria-label="Thème clair" title="Thème clair" hidden>
+        <svg class="theme-switch__sun" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>
+        <svg class="theme-switch__moon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/></svg>
+      </button>
+    </header>
+
+    <main id="contenu">
+      <section class="courses band">
+        <h1 class="courses__title"><span id="course-count">Mes cours</span>, rangés pour être retrouvés</h1>
+        <p class="courses__intro">Choisis une matière. <span id="plan-hint" hidden>Plus sa case est grande, plus elle contient de cours.</span></p>
+        <ul class="plan" id="plan" aria-label="Matières">
+          <li class="plan__cell"><a class="plan__link" href="/site-cours/matiere/lycee" data-subject="lycee"><span class="plan__name">Lycée</span></a></li>
+          <li class="plan__cell"><a class="plan__link" href="/site-cours/matiere/mathematiques" data-subject="mathematiques"><span class="plan__name">Mathématiques</span></a></li>
+          <li class="plan__cell"><a class="plan__link" href="/site-cours/matiere/informatique" data-subject="informatique"><span class="plan__name">Informatique</span></a></li>
+          <li class="plan__cell"><a class="plan__link" href="/site-cours/matiere/conception-industrielle" data-subject="conception-industrielle"><span class="plan__name">Conception industrielle</span></a></li>
+          <li class="plan__cell"><a class="plan__link" href="/site-cours/matiere/physique" data-subject="physique"><span class="plan__name">Physique</span></a></li>
+          <li class="plan__cell"><a class="plan__link" href="/site-cours/matiere/college" data-subject="college"><span class="plan__name">Collège</span></a></li>
+          <li class="plan__cell"><a class="plan__link" href="/site-cours/matiere/management-de-projet" data-subject="management-de-projet"><span class="plan__name">Management de projet</span></a></li>
+          <li class="plan__cell"><a class="plan__link" href="/site-cours/matiere/resistance-des-materiaux" data-subject="resistance-des-materiaux"><span class="plan__name">Résistance des matériaux</span></a></li>
+        </ul>
+        <p class="courses__more">
+          <a href="/site-cours/">Voir tous les cours</a>
+          <a href="/site-cours/parcours">Suivre un parcours</a>
+        </p>
+      </section>
+
+      <div class="about">
+        <div class="about__columns band">
+          <section>
+            <h2>Pourquoi ce site</h2>
+            <p class="about__text">Je range mes cours en ligne depuis 2018, en Markdown et en PDF. Mais y retrouver une base théorique n’avait rien d’évident. J’ai donc construit le site que j’aurais voulu avoir.</p>
+          </section>
+          <section id="qui-je-suis">
+            <h2>Qui je suis</h2>
+            <p class="about__text">Je viens de la conception industrielle et je me suis formé au développement d’applications. J’aime comprendre comment les choses fonctionnent, puis l’expliquer simplement. Ce site est d’abord ma mémoire. Si un cours t’aide aussi, tant mieux.</p>
+            <p class="about__contact"><a href="https://github.com/TimmyWeatherhead/Cours/issues">Signaler une erreur ou poser une question</a></p>
+          </section>
+        </div>
+      </div>
+
+      <section class="projects band" id="projets">
+        <h2>Mes autres projets</h2>
+        <ul class="projects__list">
+          <li class="project">
+            <h3 class="project__name">Makivia</h3>
+            <p class="project__text">Un assistant pour rédiger et suivre les documents d’un projet d’acquisition de moyens industriels. Accès privé.</p>
+          </li>
+          <li class="project">
+            <h3 class="project__name">Climber</h3>
+            <p class="project__text">Les voies d’escalade des Calanques de Marseille sur téléphone, même sans réseau, avec des parois en 3D. Accès privé.</p>
+          </li>
+          <li class="project">
+            <h3 class="project__name"><a href="https://github.com/TimmyWeatherhead/PhiMotion">PhiMotion</a></h3>
+            <p class="project__text">Un moteur d’animation en JavaScript qui découpe une icône en 25 cubes, puis la remet en place. Version alpha.</p>
+          </li>
+          <li class="project">
+            <h3 class="project__name">Colosses</h3>
+            <p class="project__text">Un jeu de stratégie dans le navigateur, avec une meute d’animaux en armure. En préparation.</p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer band">
+      <a href="https://github.com/TimmyWeatherhead">GitHub</a>
+      <a href="/site-cours/mentions-legales">Mentions légales</a>
+    </footer>
+  </body>
+</html>

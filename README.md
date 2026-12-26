@@ -1,1 +1,24 @@
-# TimmyWeatherhead.github.io
+# Page d'accueil de Timmy Weatherhead
+
+La page servie à <https://timmyweatherhead.github.io/>. Elle montre les matières du
+[site de cours](https://timmyweatherhead.github.io/site-cours/), avec leur nombre de cours, et présente l'auteur.
+
+- **Aucune construction :** GitHub Pages sert les fichiers tels quels, sans dépendance.
+- **Nombres à jour :** la page lit le catalogue du site de cours à chaque visite. S'il ne répond pas, les matières et leurs liens restent affichés, sans les nombres.
+- **Thème partagé :** le thème et la taille du texte sont ceux choisis sur le site de cours.
+
+## Organisation
+
+| Dossier | Rôle |
+| --- | --- |
+| `src/domain` | Matière, plan des cours, choix d'affichage : les règles, sans dépendance |
+| `src/application` | Montrer le plan des cours |
+| `src/infrastructure` | Lire le catalogue, garder les choix dans le navigateur |
+| `src/ui` | Dessiner le plan et le bouton de thème |
+| `index.html`, `styles` | Textes et mise en page |
+
+## Tests
+
+Avec Node 22 ou plus : `npm test`
+
+Police Inter, sous licence SIL Open Font License (`fonts/LICENSE-Inter.txt`).
