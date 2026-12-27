@@ -202,6 +202,7 @@ a:hover { color: var(--color-violet); }
   .plan__link { flex-direction: row; align-items: center; gap: 4px; }
 }
 
+[data-subject='resistance-des-materiaux'] { --tint: var(--color-muted); }
 [data-subject='lycee'] { --tint: var(--color-accent); }
 [data-subject='mathematiques'] { --tint: var(--color-violet); }
 [data-subject='informatique'] { --tint: var(--color-green); }
@@ -209,6 +210,28 @@ a:hover { color: var(--color-violet); }
 [data-subject='physique'] { --tint: var(--color-cyan); }
 [data-subject='college'] { --tint: var(--color-yellow); }
 [data-subject='management-de-projet'] { --tint: var(--color-pink); }
+
+.resume {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1rem;
+  min-height: 44px;
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  border-left: 8px solid var(--tint, var(--color-muted));
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.resume[hidden] { display: none; }
+.resume__course { flex: 1; min-width: 0; line-height: 1.35; }
+.resume__title, .resume__place { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.resume__title { font-weight: 650; }
+.resume__place { color: var(--color-muted); font-size: 0.9375rem; }
+.resume__action { font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.resume:hover { color: var(--color-text); }
+.resume:hover .resume__action { text-decoration-thickness: 2px; }
 
 .grades { margin-top: 1rem; }
 .grades__title { font-size: 1.1875rem; font-weight: 650; }
@@ -259,6 +282,8 @@ a:hover { color: var(--color-violet); }
   .header__nav { column-gap: 1rem; }
   .courses__screen { padding-block: 0 0.5rem; }
   .courses__title { margin-bottom: 0.5rem; font-size: 1.25rem; }
+  .resume { margin-top: 0.5rem; padding-block: 0.25rem; }
+  .resume__place { display: none; }
   .courses__intro { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
 }
 

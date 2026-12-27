@@ -15,18 +15,22 @@ export const HOME_FILES = Object.freeze([
   '/styles/page.css',
   '/src/application/showCoursePlan.js',
   '/src/application/showGrades.js',
+  '/src/application/showStartedCourse.js',
   '/src/domain/coursePlan.js',
   '/src/domain/displayChoice.js',
   '/src/domain/grade.js',
+  '/src/domain/startedCourse.js',
   '/src/domain/subject.js',
   '/src/infrastructure/browserDisplayStore.js',
   '/src/infrastructure/browserGradeStore.js',
+  '/src/infrastructure/browserReadingStore.js',
   '/src/infrastructure/offlineWorker.js',
   '/src/infrastructure/siteCoursCatalogue.js',
   '/src/ui/coursePlanView.js',
   '/src/ui/display.js',
   '/src/ui/gradesView.js',
   '/src/ui/main.js',
+  '/src/ui/startedCourseView.js',
 ])
 
 export function isKeptOffline({ method, url }, site) {

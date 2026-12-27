@@ -1,4 +1,4 @@
-/** Reads the subjects and the school years in the catalogue that the course site builds and serves. */
+/** Reads the subjects, the courses and the school years in the catalogue that the course site builds and serves. */
 import { createGrade } from '../domain/grade.js'
 import { createSubject } from '../domain/subject.js'
 
@@ -8,7 +8,8 @@ const PATIENCE_MS = 8000
 
 /**
  * @returns {import('../application/showCoursePlan.js').CourseCatalogue
- *   & import('../application/showGrades.js').GradeCatalogue}
+ *   & import('../application/showGrades.js').GradeCatalogue
+ *   & import('../application/showStartedCourse.js').PublishedCourses}
  */
 export function createSiteCoursCatalogue(fetcher) {
   /** The catalogue is asked once, for the subjects and the years. */
@@ -23,6 +24,14 @@ export function createSiteCoursCatalogue(fetcher) {
           name,
           courseCount: chapters.reduce((count, chapter) => count + chapter.courses.length, 0),
         }),
+      )
+    },
+    async courses() {
+      const { subjects } = await read()
+      return subjects.flatMap((subject) =>
+        subject.chapters.flatMap((chapter) =>
+          chapter.courses.map(({ id, title }) => Object.freeze({ id, title, subjectId: subject.id })),
+        ),
       )
     },
     /** A catalogue built before the years names none. */
