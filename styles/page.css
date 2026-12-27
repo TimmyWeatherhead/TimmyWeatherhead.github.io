@@ -9,6 +9,11 @@
 :root {
   color-scheme: dark;
   --header-height: calc(88px + 1rem);
+  /* The course site has the same width: going from one to the other moves nothing. */
+  --page-width: max(77.5rem, 86vw);
+  /* The header stays on its line whatever the screen and the text size chosen. */
+  --name-size: min(1.1875rem, 6vw);
+  --menu-size: min(1.0625rem, 4.4vw);
   --color-background: #14161a;
   --color-surface: #1e2127;
   --color-text: #e6e6e6;
@@ -74,7 +79,7 @@ a:hover { color: var(--color-violet); }
 
 .band {
   width: 100%;
-  max-width: 77.5rem;
+  max-width: var(--page-width);
   margin-inline: auto;
   padding-inline: max(1rem, 2.4vw);
 }
@@ -121,11 +126,11 @@ a:hover { color: var(--color-violet); }
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-.header__name { font-size: 1.1875rem; font-weight: 300; }
+.header__name { font-size: var(--name-size); font-weight: 300; white-space: nowrap; }
 .header__name b { font-weight: 700; }
 .header__home:hover { color: var(--color-text); }
 .header__home:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
-.header__nav { position: relative; grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 0 0.5rem; font-size: min(1em, 4.4vw); }
+.header__nav { position: relative; grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 0 0.5rem; font-size: var(--menu-size); }
 .header__nav a {
   display: inline-flex;
   align-items: center;
@@ -194,17 +199,16 @@ a:hover { color: var(--color-violet); }
   flex-direction: column;
   height: calc(100vh - var(--header-height));
   height: calc(100svh - var(--header-height));
-  max-height: 56rem;
   min-height: min-content;
   padding-block: 0.5rem 0.75rem;
 }
 .courses__title {
-  font-size: clamp(1.75rem, min(4.6vw, 7vh), 3.75rem);
+  font-size: clamp(1.75rem, min(4.6vw, 7vh), max(3.75rem, 3.2vw));
   line-height: 1.05;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
-.courses__intro { margin-block: 0.5rem 0.75rem; min-height: 2.8em; line-height: 1.4; color: var(--color-muted); }
+.courses__intro { margin-block: 0.5rem 0.75rem; min-height: 2.8em; font-size: min(1em, 4.7vw); line-height: 1.4; color: var(--color-muted); }
 .courses__more { display: flex; flex-wrap: wrap; gap: 0 1.625rem; margin-top: 1.25rem; font-weight: 650; }
 .courses__more a { display: inline-flex; align-items: center; min-height: 44px; }
 
@@ -237,8 +241,8 @@ a:hover { color: var(--color-violet); }
 }
 .plan__link:hover { color: var(--color-background); text-decoration: underline; }
 .plan__link:focus-visible { outline: 3px solid var(--color-background); outline-offset: -7px; }
-.plan__name { font-size: clamp(12px, min(10cqi, 20cqb), 1.3125rem); font-weight: 650; line-height: 1.2; }
-.plan__count { font-size: clamp(15px, min(16cqi, 28cqb), 2.875rem); font-weight: 300; line-height: 1; }
+.plan__name { font-size: clamp(12px, min(10cqi, 20cqb), max(1.3125rem, 1.15vw)); font-weight: 650; line-height: 1.2; }
+.plan__count { font-size: clamp(15px, min(16cqi, 28cqb), max(2.875rem, 2.6vw)); font-weight: 300; line-height: 1; }
 /* A low cell shows its number beside its name. */
 @container (max-height: 76px) {
   .plan__link { flex-direction: row; align-items: center; gap: 4px; }
@@ -292,8 +296,9 @@ a:hover { color: var(--color-violet); }
 .pro:hover { color: var(--color-background); }
 .pro__words { flex: 1; min-width: 0; }
 .pro__words > * { display: block; }
-.pro__words b { font-weight: 650; }
-.pro__words span { font-size: 0.9375rem; }
+.pro__words b { font-size: min(1em, 5vw); font-weight: 650; }
+.pro__words span { font-size: min(0.9375rem, 3.9vw); }
+.pro__what { display: none; }
 .pro__action { font-weight: 650; text-align: end; text-decoration: underline; text-underline-offset: 3px; }
 
 .grades { margin-top: 1rem; }
@@ -327,11 +332,12 @@ a:hover { color: var(--color-violet); }
 .industry__choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1.25rem; }
 .industry__choice {
   min-height: 44px;
-  padding: 0.375rem 0.875rem;
+  padding: 0.375rem min(0.875rem, 3vw);
   border: 2px solid var(--color-background);
   background: none;
   color: inherit;
   font: inherit;
+  font-size: min(1em, 5.6vw);
   line-height: 1.25;
   text-align: start;
   cursor: pointer;
@@ -378,6 +384,7 @@ a:hover { color: var(--color-violet); }
 .step__count { font-size: 1.5rem; font-weight: 300; line-height: 1; }
 
 @media (min-width: 40rem) {
+  .pro__what { display: inline; }
   .industry__choices { display: flex; flex-wrap: wrap; }
 }
 @media (min-width: 64rem) {
@@ -392,7 +399,7 @@ a:hover { color: var(--color-violet); }
     align-items: flex-start;
     height: 8.75rem;
     padding: 0.75rem calc(var(--point) - 0.25rem) 0.75rem calc(var(--point) + 0.25rem);
-    font-size: clamp(0.875rem, 1.2vw, 0.9375rem);
+    font-size: clamp(14px, 1.2vw, 0.9375rem);
     clip-path: polygon(0 0, calc(100% - var(--point)) 0, 100% 50%, calc(100% - var(--point)) 100%, 0 100%, var(--point) 50%);
   }
   .step:first-child .step__link { padding-left: 0.875rem; clip-path: polygon(0 0, calc(100% - var(--point)) 0, 100% 50%, calc(100% - var(--point)) 100%, 0 100%); }
@@ -418,9 +425,9 @@ a:hover { color: var(--color-violet); }
 .footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (min-width: 44rem), (min-width: 40rem) and (max-height: 38rem) {
-  :root { --header-height: calc(44px + 1rem); }
-  .header { grid-template-columns: 1fr auto auto; gap: 1.375rem; }
-  .header__nav { grid-area: 1 / 2; column-gap: 1.375rem; font-size: inherit; }
+  :root { --header-height: calc(44px + 1rem); --name-size: min(1.1875rem, 2.5vw); --menu-size: min(1.0625rem, 2.2vw); }
+  .header { grid-template-columns: 1fr auto auto; gap: min(1.375rem, 2.4vw); }
+  .header__nav { grid-area: 1 / 2; column-gap: min(1.375rem, 2.4vw); }
   .more__panel { left: auto; width: 30rem; padding: 1rem 1.25rem; }
   .theme-switch { grid-area: 1 / 3; }
   .courses__intro { min-height: 0; }
@@ -429,10 +436,9 @@ a:hover { color: var(--color-violet); }
 
 /* A low screen, such as a phone lying down, keeps its height for the plan. */
 @media (max-height: 38rem) {
-  .header__name { font-size: 1rem; }
-  .header__nav { column-gap: min(1rem, 2.5vw); font-size: min(1rem, 4.4vw); }
   .courses__screen { padding-block: 0 0.5rem; }
   .courses__title { margin-bottom: 0.5rem; font-size: 1.25rem; }
+  .plan { flex-basis: 140px; }
   .resume { margin-top: 0.5rem; padding-block: 0.25rem; }
   .resume__place { display: none; }
   .pro { margin-top: 0.5rem; padding-block: 0.25rem; }
@@ -440,14 +446,16 @@ a:hover { color: var(--color-violet); }
   .courses__intro { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
 }
 
-@media (min-width: 80rem) {
-  .header__nav .header__here { display: inline-flex; }
-}
-
 /* The entries sit where the course site has them, beside its two display buttons. */
 @media (min-width: 64rem) {
-  .header__nav { column-gap: 1.3rem; margin-right: 3.45rem; }
+  :root { --name-size: min(1.1875rem, 1.85vw); --menu-size: min(1.0625rem, 1.65vw); }
+  .header__nav { column-gap: 1.225em; margin-right: 3.25em; }
   .header__nav .header__project { display: inline-flex; }
+}
+
+@media (min-width: 80rem) {
+  :root { --name-size: min(1.1875rem, 1.48vw); --menu-size: min(1.0625rem, 1.32vw); }
+  .header__nav .header__here { display: inline-flex; }
 }
 
 @media (min-width: 50rem) {

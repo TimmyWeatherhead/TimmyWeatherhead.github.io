@@ -1,0 +1,22 @@
+{
+  "$comment": "Contrôle d'affichage de l'accueil (demandé par Timmy le 2026-12-27) : la page doit toujours remplir l'écran. screens : ouverte puis rechargée à chaque taille. windowWidths et windowHeights : une même fenêtre passe par toutes ces tailles sans recharger.",
+  "screens": [
+    { "name": "très petit téléphone", "width": 320, "height": 568, "touch": true },
+    { "name": "petit téléphone", "width": 360, "height": 740, "touch": true },
+    { "name": "téléphone", "width": 390, "height": 844, "touch": true },
+    { "name": "grand téléphone", "width": 430, "height": 932, "touch": true },
+    { "name": "petit téléphone couché", "width": 640, "height": 360, "touch": true },
+    { "name": "téléphone couché", "width": 844, "height": 390, "touch": true },
+    { "name": "tablette", "width": 768, "height": 1024, "touch": true },
+    { "name": "tablette couchée", "width": 1024, "height": 768, "touch": true },
+    { "name": "grande tablette", "width": 1024, "height": 1366, "touch": true },
+    { "name": "petit portable", "width": 1366, "height": 768 },
+    { "name": "portable", "width": 1440, "height": 900 },
+    { "name": "grand écran", "width": 1920, "height": 1080 },
+    { "name": "écran très large", "width": 2560, "height": 1080 },
+    { "name": "très grand écran", "width": 2560, "height": 1440 },
+    { "name": "écran 4K", "width": 3840, "height": 2160 }
+  ],
+  "windowWidths": [320, 400, 500, 600, 639, 640, 703, 704, 800, 900, 1023, 1024, 1100, 1199, 1200, 1279, 1280, 1300, 1500, 1700, 2100, 3000],
+  "windowHeights": [600, 1000]
+}

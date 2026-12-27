@@ -2,7 +2,14 @@
   "name": "timmyweatherhead-home",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "screens": "node tools/screens/check-screens.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2"
   }
 }

@@ -3,7 +3,7 @@
 La page servie à <https://timmyweatherhead.github.io/>. Elle montre les matières du
 [site de cours](https://timmyweatherhead.github.io/site-cours/), avec leur nombre de cours, et présente l'auteur.
 
-- **Aucune construction :** GitHub Pages sert les fichiers tels quels, sans dépendance.
+- **Aucune construction :** GitHub Pages sert les fichiers tels quels, sans dépendance. Playwright ne sert qu'aux contrôles.
 - **Nombres à jour :** la page s'ouvre avec le catalogue gardé à la dernière visite, puis lit celui du site de cours et se redessine s'il a changé. À la première visite, s'il ne répond pas, les matières et leurs liens restent affichés, sans les nombres.
 - **Entrée par classe :** la page propose aussi les classes du catalogue. La classe touchée est gardée dans le navigateur, et le site de cours s'ouvre dessus.
 - **Reprendre :** quand un cours est commencé, une ligne sous le plan y ramène, à la partie lue. La progression est lue dans le navigateur, rien n'est envoyé.
@@ -20,9 +20,21 @@ La page servie à <https://timmyweatherhead.github.io/>. Elle montre les matièr
 | `src/infrastructure` | Lire le catalogue, garder les choix dans le navigateur |
 | `src/ui` | Dessiner le plan, les classes et le bouton de thème |
 | `index.html`, `styles` | Textes et mise en page |
+| `tools/screens` | Contrôle d'affichage, dans les mêmes couches |
 
 ## Tests
 
 Avec Node 22 ou plus : `npm test`
+
+**L'accueil est toujours adapté à l'écran.** `npm ci`, puis `npm run screens` ouvre la page dans Chrome, du petit téléphone à l'écran 4K, et change aussi la fenêtre de taille sans recharger. Le contrôle échoue si :
+
+- la page glisse sur le côté ;
+- le premier écran laisse une bande vide ou dépasse ;
+- une partie n'utilise pas la largeur ;
+- un texte est coupé, ou le menu passe sur deux lignes.
+
+Il essaie une première visite, un cours commencé, le grand texte et l'absence de réseau. Les règles sont dans `tools/screens/domain/homeDisplay.js`, les tailles dans `tools/screens/screens.json`, et les données du site de cours sont une copie, dans `tools/screens/data`.
+
+GitHub Actions lance les tests et ce contrôle à chaque envoi (`.github/workflows/ci.yml`).
 
 Police Inter, sous licence SIL Open Font License (`fonts/LICENSE-Inter.txt`).
