@@ -446,7 +446,7 @@ a:hover { color: var(--color-violet); }
 
 /* The entries sit where the course site has them, beside its two display buttons. */
 @media (min-width: 64rem) {
-  .header__nav { margin-right: 3.35rem; }
+  .header__nav { column-gap: 1.3rem; margin-right: 3.45rem; }
   .header__nav .header__project { display: inline-flex; }
 }
 
