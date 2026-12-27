@@ -321,7 +321,7 @@ a:hover { color: var(--color-violet); }
 
 /* « Projet industriel »: the part for professionals, the one block of colour under the plan. */
 .industry {
-  padding-block: 3rem;
+  padding-block: 1.75rem 3rem;
   background: linear-gradient(100deg, var(--color-accent), var(--color-violet));
   color: var(--color-background);
   scroll-margin-top: 0;
@@ -329,21 +329,28 @@ a:hover { color: var(--color-violet); }
 .industry :focus-visible { outline-color: var(--color-background); }
 .industry__title { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -0.025em; }
 .industry__lead { margin-top: 0.75rem; max-width: 34em; font-size: 1.1875rem; line-height: 1.45; text-wrap: balance; }
-.industry__choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1.25rem; }
-.industry__choice {
+/* One line for the project: the phases are what the part shows. */
+.industry__choice { display: flex; align-items: center; gap: 0.75rem; margin-top: 1rem; }
+/* On a phone, the line is for the project alone; its title is still read aloud. */
+.industry__choice label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.industry__choice select {
+  flex: 1 1 auto;
+  min-width: 0;
   min-height: 44px;
-  padding: 0.375rem min(0.875rem, 3vw);
+  padding: 0.375rem 2.5rem 0.375rem 0.875rem;
+  appearance: none;
   border: 2px solid var(--color-background);
-  background: none;
+  border-radius: 0;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--color-background) 50%) right 1.375rem center / 7px 7px no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--color-background) 50%) right calc(1.375rem - 7px) center / 7px 7px no-repeat;
   color: inherit;
   font: inherit;
-  font-size: min(1em, 5.6vw);
-  line-height: 1.25;
-  text-align: start;
+  font-weight: 650;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
-.industry__choice:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-.industry__choice[aria-pressed='true'] { background: var(--color-background); color: var(--color-text); font-weight: 650; }
+.industry__choice option { background: var(--color-surface); color: var(--color-text); font-weight: 400; }
 .industry__summary { display: grid; gap: 1rem 2.5rem; margin-top: 1.25rem; line-height: 1.45; }
 .industry__summary strong { display: block; font-weight: 650; }
 .industry__end { display: flex; flex-wrap: wrap; gap: 0.875rem 1.5rem; align-items: center; margin-top: 1.5rem; }
@@ -368,7 +375,8 @@ a:hover { color: var(--color-violet); }
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  min-height: calc(44px + var(--point));
+  /* Taller on a tall phone: the eight phases fill the screen. */
+  min-height: max(44px + var(--point), 7.5vh);
   padding: var(--point) 0.875rem calc(var(--point) - 4px);
   background: var(--color-background);
   color: var(--color-text);
@@ -384,28 +392,28 @@ a:hover { color: var(--color-violet); }
 .step__count { font-size: 1.5rem; font-weight: 300; line-height: 1; }
 
 @media (min-width: 40rem) {
+  .industry__choice label { position: static; width: auto; height: auto; clip-path: none; }
+  .industry__choice select { flex: 0 1 auto; }
   .pro__what { display: inline; }
-  .industry__choices { display: flex; flex-wrap: wrap; }
 }
 @media (min-width: 64rem) {
   .industry { padding-block: 3.5rem; }
   .industry__summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .steps { --point: 18px; display: flex; }
+  .steps { --point: clamp(18px, 1.5vw, 30px); display: flex; }
   /* The chevrons stretch when another project is chosen: wide where more is written. */
-  .step { flex: 1 1 0; min-width: 126px; transition: flex-grow 0.45s cubic-bezier(0.3, 0, 0.1, 1); }
+  .step { flex: 1 1 0; min-width: max(126px, 6em + 2.6 * var(--point)); font-size: clamp(14px, 1.2vw, max(0.9375rem, min(1.05vw, 3vh))); transition: flex-grow 0.45s cubic-bezier(0.3, 0, 0.1, 1); }
   .step + .step { margin: 0 0 0 calc(5px - var(--point)); }
   .step__link, .step:first-child .step__link {
     flex-direction: column;
     align-items: flex-start;
-    height: 8.75rem;
+    height: clamp(8.75rem, 26vh, 17rem);
     padding: 0.75rem calc(var(--point) - 0.25rem) 0.75rem calc(var(--point) + 0.25rem);
-    font-size: clamp(14px, 1.2vw, 0.9375rem);
     clip-path: polygon(0 0, calc(100% - var(--point)) 0, 100% 50%, calc(100% - var(--point)) 100%, 0 100%, var(--point) 50%);
   }
   .step:first-child .step__link { padding-left: 0.875rem; clip-path: polygon(0 0, calc(100% - var(--point)) 0, 100% 50%, calc(100% - var(--point)) 100%, 0 100%); }
-  .step__count { font-size: 2.375rem; }
+  .step__count { font-size: clamp(2.375rem, 7vh, 4rem); }
 }
-.industry__choices[hidden], .industry__summary[hidden], .industry__summary [hidden] { display: none; }
+.industry__choice[hidden], .industry__summary[hidden], .industry__summary [hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .step { transition: none; } }
 
 .about { background: var(--color-surface); }

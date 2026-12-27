@@ -42,7 +42,7 @@ addEventListener('pageshow', ({ persisted }) => persisted && shown && resume())
 chooseIndustrialProject({
   projects: () => readSiteCoursProjects((...request) => fetch(...request)),
   view: createIndustrialProjectView({
-    choices: byId('project-choices'),
+    choice: byId('project-choice'),
     steps: byId('project-steps'),
     summary: byId('project-summary'),
     count: byId('project-count'),

@@ -7,7 +7,7 @@ La page servie à <https://timmyweatherhead.github.io/>. Elle montre les matièr
 - **Nombres à jour :** la page s'ouvre avec le catalogue gardé à la dernière visite, puis lit celui du site de cours et se redessine s'il a changé. À la première visite, s'il ne répond pas, les matières et leurs liens restent affichés, sans les nombres.
 - **Entrée par classe :** la page propose aussi les classes du catalogue. La classe touchée est gardée dans le navigateur, et le site de cours s'ouvre dessus.
 - **Reprendre :** quand un cours est commencé, une ligne sous le plan y ramène, à la partie lue. La progression est lue dans le navigateur, rien n'est envoyé.
-- **Projet industriel :** on choisit son projet, ses étapes et ses documents clés s'affichent. Le site de cours fournit les données (`projets-industriels.json`) ; sans elles, les étapes restent affichées.
+- **Projet industriel :** les étapes d'abord ; une ligne à dérouler choisit le projet, et elles se redessinent. Le site de cours fournit les données (`projets-industriels.json`) ; sans elles, les étapes restent affichées.
 - **Thème partagé :** le thème et la taille du texte sont ceux choisis sur le site de cours.
 - **Application installée :** elle s'ouvre sur cette page et contient aussi le site de cours, qui fournit le manifeste. `sw.js` garde la page sur l'appareil, pour la lire sans réseau. Un fichier ajouté à la page s'ajoute à `src/domain/offlineCopy.js` (un test le vérifie).
 
@@ -31,6 +31,7 @@ Avec Node 22 ou plus : `npm test`
 - la page glisse sur le côté ;
 - le premier écran laisse une bande vide ou dépasse ;
 - une partie n'utilise pas la largeur ;
+- les étapes d'un projet industriel ne se voient pas toutes d'un coup ;
 - un texte est coupé, ou le menu passe sur deux lignes.
 
 Il essaie une première visite, un cours commencé, le grand texte et l'absence de réseau. Les règles sont dans `tools/screens/domain/homeDisplay.js`, les tailles dans `tools/screens/screens.json`, et les données du site de cours sont une copie, dans `tools/screens/data`.

@@ -5,26 +5,16 @@ import { projectAddress } from '../domain/industrialProject.js'
 const NARROWEST = 7
 
 /** @returns {import('../application/chooseIndustrialProject.js').IndustrialProjectView} */
-export function createIndustrialProjectView({ choices, steps, summary, count, scope, first, watch, open }) {
-  const buttons = new Map()
+export function createIndustrialProjectView({ choice, steps, summary, count, scope, first, watch, open }) {
   return {
     propose(projects, choose) {
-      choices.replaceChildren(
-        ...projects.map(({ type, name }) => {
-          const button = document.createElement('button')
-          button.type = 'button'
-          button.className = 'industry__choice'
-          button.textContent = name
-          button.addEventListener('click', () => choose(type))
-          buttons.set(type, button)
-          return button
-        }),
-      )
-      choices.hidden = false
+      choice.replaceChildren(...projects.map(({ type, name }) => new Option(name, type)))
+      choice.addEventListener('change', () => choose(choice.value))
+      choice.parentElement.hidden = false
       summary.hidden = false
     },
     show(project) {
-      for (const [type, button] of buttons) button.setAttribute('aria-pressed', String(type === project.type))
+      choice.value = project.type
       // The same chevrons stay in place: they stretch from one project to the next.
       project.phases.forEach((phase, index) => {
         const step = steps.children[index]

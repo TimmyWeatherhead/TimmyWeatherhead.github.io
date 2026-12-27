@@ -33,7 +33,7 @@ async function createVisit(chrome, address, { reading, display, offline = false 
   const settle = async () => {
     if (!offline) {
       await page.locator('.plan--proportional').waitFor()
-      await page.locator('.industry__choice').first().waitFor()
+      await page.locator('#project-choice').waitFor()
     }
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(SETTLED_MS)
@@ -89,7 +89,7 @@ function readHomeDisplay() {
   const cut = [
     ...all('.plan__name, .plan__count').filter((text) => leaves(text, text.closest('.plan__link'))),
     ...all('.step__link > *').filter((text) => leaves(text, text.closest('.step'), point(text))),
-    ...all('.industry__choice, .pro__words, .pro__action').filter((text) => leaves(text, text)),
+    ...all('.pro__words, .pro__action').filter((text) => leaves(text, text)),
   ]
   return {
     width: root.clientWidth,
@@ -97,6 +97,7 @@ function readHomeDisplay() {
     firstScreenBottom: box('.courses__screen').bottom + scrollY,
     menuRows: rowsOf(all('.header__nav > a, .more__button')),
     nameRows: linesOf(document.querySelector('.header__name')),
+    processHeight: box('.steps').bottom - box('.industry').top,
     parts: Object.entries(parts).flatMap(([name, selector]) =>
       all(selector).map((element) => ({ name, ...inner(element) })),
     ),

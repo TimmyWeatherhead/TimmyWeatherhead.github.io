@@ -10,6 +10,7 @@ const wellPlaced = {
   firstScreenBottom: 1080,
   menuRows: 1,
   nameRows: 1,
+  processHeight: 700,
   parts: [{ name: 'plan', left: 150, right: 1770 }],
   cutTexts: [],
 }
@@ -43,6 +44,12 @@ test('the menu and the name stay on one line, and no text is cut', () => {
   assert.deepEqual(codes({ menuRows: 2 }), ['menu-wraps'])
   assert.deepEqual(codes({ nameRows: 2 }), ['name-wraps'])
   assert.deepEqual(codes({ cutTexts: ['Physique'] }), ['cut-text'])
+})
+
+test('the whole process is in sight on arriving at its part, except on a screen too low for it', () => {
+  assert.deepEqual(codes({ processHeight: 1200 }), ['process-out-of-sight'])
+  const low = createScreen({ name: 'bas', width: 1920, height: 600 })
+  assert.deepEqual(codes({ processHeight: 650, firstScreenBottom: 600 }, low), [])
 })
 
 test('a screen refuses a size that is not a whole number of pixels', () => {
