@@ -10,9 +10,12 @@ import { startOfflineWorker } from '../infrastructure/offlineWorker.js'
 import { readSiteCoursCatalogue } from '../infrastructure/siteCoursCatalogue.js'
 import { createCoursePlanView } from './coursePlanView.js'
 import { createGradesView } from './gradesView.js'
+import { closeMoreMenuWhenDone } from './moreMenu.js'
 import { createStartedCourseView } from './startedCourseView.js'
 
 const byId = (id) => document.getElementById(id)
+closeMoreMenuWhenDone(byId('more'))
+
 const planView = createCoursePlanView({
   list: byId('plan'),
   count: byId('course-count'),

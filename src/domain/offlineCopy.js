@@ -32,6 +32,7 @@ export const HOME_FILES = Object.freeze([
   '/src/ui/display.js',
   '/src/ui/gradesView.js',
   '/src/ui/main.js',
+  '/src/ui/moreMenu.js',
   '/src/ui/startedCourseView.js',
 ])
 
