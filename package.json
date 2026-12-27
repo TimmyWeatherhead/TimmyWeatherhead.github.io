@@ -7,7 +7,8 @@
   },
   "scripts": {
     "test": "node --test",
-    "screens": "node tools/screens/check-screens.js"
+    "screens": "node tools/screens/check-screens.js",
+    "fades": "node tools/fades/check-fades.js"
   },
   "devDependencies": {
     "playwright-core": "1.65.2"

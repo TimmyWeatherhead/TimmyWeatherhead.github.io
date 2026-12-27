@@ -20,7 +20,7 @@ La page servie à <https://timmyweatherhead.github.io/>. Elle montre les matièr
 | `src/infrastructure` | Lire le catalogue, garder les choix dans le navigateur |
 | `src/ui` | Dessiner le plan, les classes et le bouton de thème |
 | `index.html`, `styles` | Textes et mise en page |
-| `tools/screens` | Contrôle d'affichage, dans les mêmes couches |
+| `tools/screens`, `tools/fades` | Contrôles d'affichage et de changement de page, dans les mêmes couches |
 
 ## Tests
 
@@ -36,6 +36,8 @@ Avec Node 22 ou plus : `npm test`
 
 Il essaie une première visite, un cours commencé, le grand texte et l'absence de réseau. Les règles sont dans `tools/screens/domain/homeDisplay.js`, les tailles dans `tools/screens/screens.json`, et les données du site de cours sont une copie, dans `tools/screens/data`.
 
-GitHub Actions lance les tests et ce contrôle à chaque envoi (`.github/workflows/ci.yml`).
+**Les pages changent en douceur.** `npm run fades` filme l'aller et le retour vers le site de cours, dans les deux thèmes. Il échoue si l'écran a un éclair ou si la page est remplacée d'un coup.
+
+GitHub Actions lance les tests et ces deux contrôles à chaque envoi (`.github/workflows/ci.yml`). Sur `main`, la page n'est publiée que si tout est vert. Il faut pour cela que la source de GitHub Pages soit « GitHub Actions » (Settings, Pages). Tant qu'elle est « Deploy from a branch », GitHub publie sans attendre et l'étape de publication ne fait rien.
 
 Police Inter, sous licence SIL Open Font License (`fonts/LICENSE-Inter.txt`).

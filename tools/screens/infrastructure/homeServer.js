@@ -7,6 +7,7 @@ import { PROJECTS } from '../../../src/domain/offlineCopy.js'
 
 const ROOT = new URL('../../../', import.meta.url)
 const DATA = {
+  '/site-cours/': 'tools/fades/data/course-site.html',
   [CATALOGUE_ADDRESS]: 'tools/screens/data/catalog.json',
   [PROJECTS]: 'tools/screens/data/projets-industriels.json',
 }

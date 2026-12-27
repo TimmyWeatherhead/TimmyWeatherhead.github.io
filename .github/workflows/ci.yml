@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 # Actions are pinned to the exact commit of a release (ANSSI), as on the course site.
 permissions:
@@ -10,7 +11,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # On main, a publication that has started is never cut short.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   test:
@@ -42,3 +44,63 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run screens
+
+  # Asked by Timmy, for tired eyes: a page fades into the next one, without any flash.
+  fades:
+    name: Pages change softly
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run fades
+
+  # Nothing is published unless every check above is green. This needs the source of
+  # GitHub Pages to be « GitHub Actions »; until then, GitHub publishes the branch by
+  # itself and this job only says so.
+  publish:
+    name: Publish on GitHub Pages
+    needs: [test, screens, fades]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Read the source of GitHub Pages
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          source=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          echo "source=$source" >> "$GITHUB_OUTPUT"
+          if [ "$source" != workflow ]; then
+            echo "::warning::GitHub Pages publie la branche sans attendre les tests : choisir « GitHub Actions » dans Settings, Pages."
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.source.outputs.source == 'workflow'
+        with:
+          persist-credentials: false
+      - name: Gather the files of the page
+        if: steps.source.outputs.source == 'workflow'
+        run: |
+          mkdir site
+          cp -r index.html favicon.svg robots.txt sw.js fonts src styles site/
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: steps.source.outputs.source == 'workflow'
+        with:
+          path: site
+      - id: deployment
+        if: steps.source.outputs.source == 'workflow'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
