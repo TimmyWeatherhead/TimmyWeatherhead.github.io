@@ -47,6 +47,18 @@
 :root[data-text-size='small'] { font-size: 90%; }
 :root[data-text-size='large'] { font-size: 120%; }
 
+/* A page fades into the next one, as on the course site: softer on the eyes. */
+@view-transition { navigation: auto; }
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 0.28s;
+  animation-timing-function: ease-in-out;
+}
+
+/* « Voir les étapes » glides down the page instead of jumping. */
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
