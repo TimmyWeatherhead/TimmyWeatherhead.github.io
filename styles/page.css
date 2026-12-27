@@ -51,6 +51,18 @@ body {
   font: 1.0625rem/1.6 'Inter Variable', system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
+/* The scroll bar of the course site: going from one to the other moves nothing. */
+@supports not selector(::-webkit-scrollbar) {
+  :root { scrollbar-color: var(--color-accent) var(--color-background); }
+}
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--color-background); }
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--color-background);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--color-accent), var(--color-violet));
+}
+
 h1, h2, h3, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
 h2 { font-size: 2rem; line-height: 1.15; }
@@ -111,7 +123,9 @@ a:hover { color: var(--color-violet); }
 }
 .header__name { font-size: 1.1875rem; font-weight: 300; }
 .header__name b { font-weight: 700; }
-.header__nav { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 1.375rem; }
+.header__home:hover { color: var(--color-text); }
+.header__home:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+.header__nav { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .header__nav a {
   display: inline-flex;
   align-items: center;
@@ -119,7 +133,9 @@ a:hover { color: var(--color-violet); }
   color: var(--color-text);
   text-decoration: none;
 }
-.header__nav a:hover { text-decoration: underline; }
+.header__nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+/* The parts of this page, before the entries of the course site: they stay in the footer of a phone. */
+.header__nav .header__here { display: none; color: var(--color-muted); }
 
 .theme-switch {
   grid-area: 1 / 2;
@@ -270,7 +286,7 @@ a:hover { color: var(--color-violet); }
 @media (min-width: 38rem), (min-width: 34rem) and (max-height: 38rem) {
   :root { --header-height: calc(44px + 1rem); }
   .header { grid-template-columns: 1fr auto auto; gap: 1.375rem; }
-  .header__nav { grid-area: 1 / 2; }
+  .header__nav { grid-area: 1 / 2; column-gap: 1.375rem; }
   .theme-switch { grid-area: 1 / 3; }
   .courses__intro { min-height: 0; }
   .plan { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -285,6 +301,15 @@ a:hover { color: var(--color-violet); }
   .resume { margin-top: 0.5rem; padding-block: 0.25rem; }
   .resume__place { display: none; }
   .courses__intro { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
+}
+
+@media (min-width: 56rem) {
+  .header__nav .header__here { display: inline-flex; }
+}
+
+/* The entries sit where the course site has them, beside its two display buttons. */
+@media (min-width: 64rem) {
+  .header__nav { margin-right: 3.35rem; }
 }
 
 @media (min-width: 50rem) {

@@ -6,51 +6,53 @@ export const CATALOGUE_ADDRESS = '/site-cours/content/catalog.json'
 const KNOWN_SCHEMA = 1
 const PATIENCE_MS = 8000
 
-/**
- * @returns {import('../application/showCoursePlan.js').CourseCatalogue
- *   & import('../application/showGrades.js').GradeCatalogue
- *   & import('../application/showStartedCourse.js').PublishedCourses}
- */
-export function createSiteCoursCatalogue(fetcher) {
-  /** The catalogue is asked once, for the subjects and the years. */
-  let reading
-  const read = () => (reading ??= readCatalogue(fetcher))
+/** @returns {Promise<import('../application/openHome.js').HomeCatalogue>} */
+export async function readSiteCoursCatalogue(fetcher) {
+  const response = await fetcher(CATALOGUE_ADDRESS, { signal: AbortSignal.timeout(PATIENCE_MS) })
+  if (!response.ok) throw new Error(`Catalogue refused: ${response.status}`)
+  return catalogueFrom(await response.json())
+}
+
+/** @returns {import('../application/openHome.js').HomeCatalogue} */
+export function catalogueFrom(content) {
+  if (content.schemaVersion !== KNOWN_SCHEMA) {
+    throw new Error(`Unknown catalogue schema: ${content.schemaVersion}`)
+  }
+  const { grades, subjects } = usedByHome(content)
+  const courses = subjects.flatMap((subject) =>
+    subject.chapters.flatMap((chapter) =>
+      chapter.courses.map((course) => ({ ...course, subjectId: subject.id })),
+    ),
+  )
   return {
-    async subjects() {
-      const catalogue = await read()
-      return catalogue.subjects.map(({ id, name, chapters }) =>
+    edition: JSON.stringify({ schemaVersion: KNOWN_SCHEMA, grades, subjects }),
+    subjects: async () =>
+      subjects.map(({ id, name }) =>
         createSubject({
           id,
           name,
-          courseCount: chapters.reduce((count, chapter) => count + chapter.courses.length, 0),
+          courseCount: courses.filter(({ subjectId }) => subjectId === id).length,
         }),
-      )
-    },
-    async courses() {
-      const { subjects } = await read()
-      return subjects.flatMap((subject) =>
-        subject.chapters.flatMap((chapter) =>
-          chapter.courses.map(({ id, title }) => Object.freeze({ id, title, subjectId: subject.id })),
-        ),
-      )
-    },
-    /** A catalogue built before the years names none. */
-    async grades() {
-      const { grades = [], subjects } = await read()
-      const courses = subjects.flatMap(({ chapters }) => chapters.flatMap((chapter) => chapter.courses))
-      return grades.map(({ id, name }) =>
+      ),
+    courses: async () =>
+      courses.map(({ id, title, subjectId }) => Object.freeze({ id, title, subjectId })),
+    grades: async () =>
+      grades.map(({ id, name }) =>
         createGrade({ id, name, courseCount: courses.filter(({ grade }) => grade === id).length }),
-      )
-    },
+      ),
   }
 }
 
-async function readCatalogue(fetcher) {
-  const response = await fetcher(CATALOGUE_ADDRESS, { signal: AbortSignal.timeout(PATIENCE_MS) })
-  if (!response.ok) throw new Error(`Catalogue refused: ${response.status}`)
-  const catalogue = await response.json()
-  if (catalogue.schemaVersion !== KNOWN_SCHEMA) {
-    throw new Error(`Unknown catalogue schema: ${catalogue.schemaVersion}`)
+/** The part of the catalogue that the page shows. One built before the years names none. */
+function usedByHome({ grades = [], subjects }) {
+  return {
+    grades: grades.map(({ id, name }) => ({ id, name })),
+    subjects: subjects.map(({ id, name, chapters }) => ({
+      id,
+      name,
+      chapters: chapters.map(({ courses }) => ({
+        courses: courses.map(({ id, title, grade }) => ({ id, title, grade })),
+      })),
+    })),
   }
-  return catalogue
 }

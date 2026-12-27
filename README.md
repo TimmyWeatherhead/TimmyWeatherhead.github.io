@@ -4,7 +4,7 @@ La page servie à <https://timmyweatherhead.github.io/>. Elle montre les matièr
 [site de cours](https://timmyweatherhead.github.io/site-cours/), avec leur nombre de cours, et présente l'auteur.
 
 - **Aucune construction :** GitHub Pages sert les fichiers tels quels, sans dépendance.
-- **Nombres à jour :** la page lit le catalogue du site de cours à chaque visite. S'il ne répond pas, les matières et leurs liens restent affichés, sans les nombres.
+- **Nombres à jour :** la page s'ouvre avec le catalogue gardé à la dernière visite, puis lit celui du site de cours et se redessine s'il a changé. À la première visite, s'il ne répond pas, les matières et leurs liens restent affichés, sans les nombres.
 - **Entrée par classe :** la page propose aussi les classes du catalogue. La classe touchée est gardée dans le navigateur, et le site de cours s'ouvre dessus.
 - **Reprendre :** quand un cours est commencé, une ligne sous le plan y ramène, à la partie lue. La progression est lue dans le navigateur, rien n'est envoyé.
 - **Thème partagé :** le thème et la taille du texte sont ceux choisis sur le site de cours.

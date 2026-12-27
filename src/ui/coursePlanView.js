@@ -4,6 +4,7 @@ const percent = (share) => `${(share * 100).toFixed(4)}%`
 
 /** @returns {import('../application/showCoursePlan.js').CoursePlanView} */
 export function createCoursePlanView({ list, count, hint }) {
+  let resizes
   return {
     show({ total, drawIn }) {
       count.textContent = `${total} cours`
@@ -15,7 +16,9 @@ export function createCoursePlanView({ list, count, hint }) {
       list.replaceChildren(...items.values())
       list.classList.add('plan--proportional')
       // The screen turns, the window changes, the texts above grow: the plan is drawn again.
-      new ResizeObserver(() => place(drawIn(sizeOf(list)))).observe(list)
+      resizes?.disconnect()
+      resizes = new ResizeObserver(() => place(drawIn(sizeOf(list))))
+      resizes.observe(list)
     },
   }
 }

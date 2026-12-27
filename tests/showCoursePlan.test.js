@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { showCoursePlan } from '../src/application/showCoursePlan.js'
 import { createSubject } from '../src/domain/subject.js'
-import { createSiteCoursCatalogue } from '../src/infrastructure/siteCoursCatalogue.js'
+import { readSiteCoursCatalogue } from '../src/infrastructure/siteCoursCatalogue.js'
 
 const answer = (body, ok = true) => async () => ({ ok, status: ok ? 200 : 503, json: async () => body })
 const catalogueBody = {
@@ -14,7 +14,7 @@ const catalogueBody = {
 }
 
 test('the catalogue of the course site gives the subjects and their counts', async () => {
-  const subjects = await createSiteCoursCatalogue(answer(catalogueBody)).subjects()
+  const subjects = await (await readSiteCoursCatalogue(answer(catalogueBody))).subjects()
   assert.deepEqual(subjects.map((s) => [s.id, s.courseCount]), [['physique', 3], ['lycee', 1]])
 })
 
@@ -24,7 +24,7 @@ test('a refused, unknown or damaged catalogue is an error, never a wrong number'
     answer({ schemaVersion: 1, subjects: [{ id: 'a', name: 'A' }] }),
     async () => { throw new TypeError('network') },
   ]) {
-    await assert.rejects(createSiteCoursCatalogue(fetcher).subjects())
+    await assert.rejects(readSiteCoursCatalogue(fetcher))
   }
 })
 

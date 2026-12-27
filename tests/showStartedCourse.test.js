@@ -5,7 +5,7 @@ import {
   createBrowserReadingStore,
   PROGRESS_STORAGE_KEY,
 } from '../src/infrastructure/browserReadingStore.js'
-import { createSiteCoursCatalogue } from '../src/infrastructure/siteCoursCatalogue.js'
+import { catalogueFrom } from '../src/infrastructure/siteCoursCatalogue.js'
 
 const course = (id) => ({ id, title: `Titre ${id}` })
 const body = {
@@ -15,7 +15,7 @@ const body = {
     { id: 'physique', name: 'Physique', chapters: [{ courses: [course('physique/c')] }] },
   ],
 }
-const catalogue = createSiteCoursCatalogue(async () => ({ ok: true, status: 200, json: async () => body }))
+const catalogue = catalogueFrom(body)
 const reading = (day, more = {}) => ({
   percent: 40, section: null, read: false, visitedAt: `2026-12-${day}T10:00:00.000Z`, ...more,
 })
