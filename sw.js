@@ -1,7 +1,7 @@
 /** Keeps a copy of the home page: the network first, the copy when the network fails. */
 import {
-  CATALOGUE,
   COPY_NAME,
+  COURSE_SITE_FILES,
   HOME_FILES,
   isKeptOffline,
   isOutdatedCopy,
@@ -13,8 +13,8 @@ self.addEventListener('install', (event) => {
       .open(COPY_NAME)
       .then(async (copy) => {
         await copy.addAll(HOME_FILES)
-        // The page can do without the numbers: a missing catalogue does not stop the worker.
-        await copy.add(CATALOGUE).catch(() => {})
+        // The page can do without the numbers: a missing file does not stop the worker.
+        await Promise.all(COURSE_SITE_FILES.map((file) => copy.add(file).catch(() => {})))
       })
       .then(() => self.skipWaiting()),
   )
