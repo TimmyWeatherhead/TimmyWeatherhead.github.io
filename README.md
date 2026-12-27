@@ -38,6 +38,6 @@ Il essaie une première visite, un cours commencé, le grand texte et l'absence 
 
 **Les pages changent en douceur.** `npm run fades` filme l'aller et le retour vers le site de cours, dans les deux thèmes. Il échoue si l'écran a un éclair ou si la page est remplacée d'un coup.
 
-GitHub Actions lance les tests et ces deux contrôles à chaque envoi (`.github/workflows/ci.yml`). Sur `main`, la page n'est publiée que si tout est vert. Il faut pour cela que la source de GitHub Pages soit « GitHub Actions » (Settings, Pages). Tant qu'elle est « Deploy from a branch », GitHub publie sans attendre et l'étape de publication ne fait rien.
+GitHub Actions lance les tests et ces deux contrôles à chaque envoi (`.github/workflows/ci.yml`). Sur `main`, la page n'est publiée que si tout est vert. La source de GitHub Pages est « GitHub Actions » (Settings, Pages) : avec « Deploy from a branch », GitHub publierait sans attendre les contrôles.
 
 Police Inter, sous licence SIL Open Font License (`fonts/LICENSE-Inter.txt`).
