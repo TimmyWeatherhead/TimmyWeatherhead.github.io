@@ -8,6 +8,7 @@ La page servie à <https://timmyweatherhead.github.io/>. Elle montre les matièr
 - **Entrée par classe :** la page propose aussi les classes du catalogue. La classe touchée est gardée dans le navigateur, et le site de cours s'ouvre dessus.
 - **Reprendre :** quand un cours est commencé, une ligne sous le plan y ramène, à la partie lue. La progression est lue dans le navigateur, rien n'est envoyé.
 - **Projet industriel :** les étapes d'abord ; une ligne à dérouler choisit le projet, et elles se redessinent. Le site de cours fournit les données (`projets-industriels.json`) ; sans elles, les étapes restent affichées.
+- **Partager :** une icône de l'en-tête ouvre la fenêtre de partage du téléphone, ou quatre icônes sur ordinateur (lien, LinkedIn, WhatsApp, e-mail). Ce sont de simples liens : rien n'est envoyé avant un clic.
 - **Thème partagé :** le thème et la taille du texte sont ceux choisis sur le site de cours.
 - **Application installée :** elle s'ouvre sur cette page et contient aussi le site de cours, qui fournit le manifeste. `sw.js` garde la page sur l'appareil, pour la lire sans réseau. Un fichier ajouté à la page s'ajoute à `src/domain/offlineCopy.js` (un test le vérifie).
 

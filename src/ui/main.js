@@ -7,17 +7,27 @@ import { showStartedCourse } from '../application/showStartedCourse.js'
 import { createBrowserCatalogueStore } from '../infrastructure/browserCatalogueStore.js'
 import { createBrowserGradeStore } from '../infrastructure/browserGradeStore.js'
 import { createBrowserReadingStore } from '../infrastructure/browserReadingStore.js'
+import { createBrowserSharingDevice } from '../infrastructure/browserSharingDevice.js'
 import { startOfflineWorker } from '../infrastructure/offlineWorker.js'
 import { readSiteCoursCatalogue } from '../infrastructure/siteCoursCatalogue.js'
 import { readSiteCoursProjects } from '../infrastructure/siteCoursProjects.js'
 import { createCoursePlanView } from './coursePlanView.js'
 import { createGradesView } from './gradesView.js'
+import { closeWhenDone } from './headerMenu.js'
 import { createIndustrialProjectView } from './industrialProjectView.js'
-import { closeMoreMenuWhenDone } from './moreMenu.js'
+import { startShareMenu } from './shareMenu.js'
 import { createStartedCourseView } from './startedCourseView.js'
 
 const byId = (id) => document.getElementById(id)
-closeMoreMenuWhenDone(byId('more'))
+closeWhenDone(byId('more'))
+closeWhenDone(byId('share'))
+startShareMenu({
+  menu: byId('share'),
+  copyButton: byId('share-copy'),
+  status: byId('share-status'),
+  site: { title: document.title, address: document.querySelector('link[rel="canonical"]').href },
+  device: createBrowserSharingDevice(),
+})
 
 const planView = createCoursePlanView({
   list: byId('plan'),

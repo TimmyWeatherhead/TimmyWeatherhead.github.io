@@ -1,5 +1,5 @@
-/** Closes the list of « Plus » once a page is chosen, on a press elsewhere and with Escape. */
-export function closeMoreMenuWhenDone(menu) {
+/** Closes a list of the header (« Plus », the sharing) once a link is chosen, on a press elsewhere and with Escape. */
+export function closeWhenDone(menu) {
   const close = () => {
     menu.open = false
   }

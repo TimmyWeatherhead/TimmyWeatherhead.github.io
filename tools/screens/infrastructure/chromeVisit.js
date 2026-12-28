@@ -67,6 +67,12 @@ function readHomeDisplay() {
     new Set(elements.map((element) => Math.round(element.getBoundingClientRect().top))).size
   const linesOf = (element) =>
     Math.round(element.getBoundingClientRect().height / parseFloat(getComputedStyle(element).lineHeight))
+  const textLinesOf = (element) => {
+    const range = document.createRange()
+    range.selectNodeContents(element)
+    return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size
+  }
+  const menu = all('.header__nav > a, .more__button')
   const parts = { 'en-tête': '.header', plan: '.plan', reprise: '.resume', pros: '.pro', étapes: '.steps', projets: '.projects__list' }
   /** The header runs from edge to edge: its padding keeps what it shows inside. */
   const inner = (element) => {
@@ -95,7 +101,7 @@ function readHomeDisplay() {
     width: root.clientWidth,
     pageWidth: root.scrollWidth,
     firstScreenBottom: box('.courses__screen').bottom + scrollY,
-    menuRows: rowsOf(all('.header__nav > a, .more__button')),
+    menuRows: Math.max(rowsOf(menu), ...menu.map(textLinesOf)),
     nameRows: linesOf(document.querySelector('.header__name')),
     processHeight: box('.steps').bottom - box('.industry').top,
     parts: Object.entries(parts).flatMap(([name, selector]) =>

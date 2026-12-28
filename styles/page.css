@@ -12,7 +12,7 @@
   /* The course site has the same width: going from one to the other moves nothing. */
   --page-width: max(77.5rem, 86vw);
   /* The header stays on its line whatever the screen and the text size chosen. */
-  --name-size: min(1.1875rem, 6vw);
+  --name-size: min(1.1875rem, (100vw - 130px - 3.25rem) / 9.4);
   --menu-size: min(1.0625rem, 4.4vw);
   --color-background: #14161a;
   --color-surface: #1e2127;
@@ -118,7 +118,7 @@ a:hover { color: var(--color-violet); }
 
 .header {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr auto auto;
   align-content: center;
   align-items: center;
   min-height: var(--header-height);
@@ -181,7 +181,7 @@ a:hover { color: var(--color-violet); }
 .more__panel a { display: flex; line-height: 1.25; }
 
 .theme-switch {
-  grid-area: 1 / 2;
+  grid-area: 1 / 3;
   display: grid;
   place-items: center;
   width: 44px;
@@ -193,13 +193,57 @@ a:hover { color: var(--color-violet); }
   color: var(--color-text);
   cursor: pointer;
 }
-.theme-switch svg {
+.theme-switch svg, .share svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* The share icon, a round button like the theme; its choices open under it, as icons too. */
+.share { position: relative; grid-area: 1 / 2; margin-right: 0.5rem; }
+.share__button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  list-style: none;
+  cursor: pointer;
+}
+.share__button::-webkit-details-marker { display: none; }
+.share__button:hover, .share[open] .share__button, .theme-switch:hover { border-color: var(--color-text); }
+.share__panel {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 0.375rem);
+  right: 0;
+  display: flex;
+  padding: 0.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.6rem;
+  background: var(--color-surface);
+}
+.share__choice {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0.4rem;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.share__choice:hover { background: var(--color-background); color: var(--color-text); }
+.share__choice:focus-visible { outline-offset: -3px; }
+.share__copied, .share__failed,
+[data-state='copied'] .share__link, [data-state='failed'] .share__link { display: none; }
+[data-state='copied'] .share__copied { display: block; color: var(--color-green); }
+[data-state='failed'] .share__failed { display: block; color: var(--color-pink); }
+
 /* The drawing shows the theme that a press brings. */
 .theme-switch__moon, [data-theme='light'] .theme-switch__sun { display: none; }
 [data-theme='light'] .theme-switch__moon { display: block; }
@@ -445,11 +489,12 @@ a:hover { color: var(--color-violet); }
 .footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
 @media (min-width: 44rem), (min-width: 40rem) and (max-height: 38rem) {
-  :root { --header-height: calc(44px + 1rem); --name-size: min(1.1875rem, 2.5vw); --menu-size: min(1.0625rem, 2.2vw); }
-  .header { grid-template-columns: 1fr auto auto; gap: min(1.375rem, 2.4vw); }
+  :root { --header-height: calc(44px + 1rem); --name-size: min(1.1875rem, 2.2vw); --menu-size: min(1.0625rem, 2vw); }
+  .header { grid-template-columns: 1fr auto auto auto; gap: min(1.375rem, 2.4vw); }
   .header__nav { grid-area: 1 / 2; column-gap: min(1.375rem, 2.4vw); }
   .more__panel { left: auto; width: 30rem; padding: 1rem 1.25rem; }
-  .theme-switch { grid-area: 1 / 3; }
+  .share { grid-area: 1 / 3; margin-right: calc(0.5rem - min(1.375rem, 2.4vw)); }
+  .theme-switch { grid-area: 1 / 4; }
   .courses__intro { min-height: 0; }
   .plan { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -466,10 +511,11 @@ a:hover { color: var(--color-violet); }
   .courses__intro { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
 }
 
-/* The entries sit where the course site has them, beside its two display buttons. */
+/* The entries sit where the course site has them, beside its two display buttons;
+   the share icon takes 52px of that place. */
 @media (min-width: 64rem) {
   :root { --name-size: min(1.1875rem, 1.85vw); --menu-size: min(1.0625rem, 1.65vw); }
-  .header__nav { column-gap: 1.225em; margin-right: 3.25em; }
+  .header__nav { column-gap: 1.225em; margin-right: calc(3.25em - 52px); }
   .header__nav .header__project { display: inline-flex; }
 }
 
