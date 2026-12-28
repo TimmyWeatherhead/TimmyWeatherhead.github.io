@@ -7,7 +7,7 @@ const tags = new Map(
   [...page.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]*)">/g)].map(([, name, content]) => [name, content]),
 )
 
-test('a shared link shows the plan of the courses, at its full size', () => {
+test('a shared link shows the image of the course site, at its full size', () => {
   assert.equal(tags.get('og:image'), 'https://timmyweatherhead.github.io/site-cours/partage.png')
   assert.equal(tags.get('og:image:width'), '1200')
   assert.equal(tags.get('og:image:height'), '630')
@@ -17,10 +17,10 @@ test('a shared link shows the plan of the courses, at its full size', () => {
 
 test('a shared link says whose site it is and what it holds', () => {
   assert.equal(tags.get('og:site_name'), 'Timmy Weatherhead')
-  assert.equal(tags.get('og:title'), 'Timmy Weatherhead\u00a0: des cours rangés pour être retrouvés')
+  assert.equal(tags.get('og:title'), 'Timmy Weatherhead\u00a0: cours et projet industriel')
   assert.equal(
     tags.get('og:description'),
-    'Maths, physique, informatique, mécanique et gestion de projet, de la 3e à bac\u00a0+5. Gratuit et sans compte.',
+    'Des cours de la 3e à bac\u00a0+5, et les documents d’un projet industriel, étape par étape. Gratuit et sans compte.',
   )
   assert.equal(tags.get('og:url'), 'https://timmyweatherhead.github.io/')
 })
