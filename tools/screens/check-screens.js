@@ -11,7 +11,6 @@ const PROBLEMS = {
   'pushed-below': 'le premier écran dépasse en bas',
   'menu-wraps': 'le menu passe sur plusieurs lignes',
   'name-wraps': 'le nom passe sur plusieurs lignes',
-  'process-out-of-sight': "les étapes du projet ne se voient pas toutes d'un coup",
   'unused-width': "une partie n'utilise pas la largeur",
   'touches-edge': 'une partie touche le bord',
   'cut-text': 'un texte est coupé',

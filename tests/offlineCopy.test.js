@@ -16,7 +16,6 @@ test('keeps the home page, its files and the catalogue', () => {
   assert.equal(isKeptOffline(read('/#projets'), SITE), true)
   assert.equal(isKeptOffline(read('/src/ui/main.js'), SITE), true)
   assert.equal(isKeptOffline(read('/site-cours/content/catalog.json'), SITE), true)
-  assert.equal(isKeptOffline(read('/site-cours/projets-industriels.json'), SITE), true)
 })
 
 test('leaves the course site, other sites and other methods alone', () => {

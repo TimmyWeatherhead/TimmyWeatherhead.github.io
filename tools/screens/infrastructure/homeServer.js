@@ -3,13 +3,11 @@ import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { extname, normalize } from 'node:path'
 import { CATALOGUE_ADDRESS } from '../../../src/infrastructure/siteCoursCatalogue.js'
-import { PROJECTS } from '../../../src/domain/offlineCopy.js'
 
 const ROOT = new URL('../../../', import.meta.url)
 const DATA = {
   '/site-cours/': 'tools/fades/data/course-site.html',
   [CATALOGUE_ADDRESS]: 'tools/screens/data/catalog.json',
-  [PROJECTS]: 'tools/screens/data/projets-industriels.json',
 }
 const TYPES = {
   '.html': 'text/html; charset=utf-8',

@@ -17,10 +17,10 @@ test('a shared link shows the image of the course site, at its full size', () =>
 
 test('a shared link says whose site it is and what it holds', () => {
   assert.equal(tags.get('og:site_name'), 'Timmy Weatherhead')
-  assert.equal(tags.get('og:title'), 'Timmy Weatherhead\u00a0: cours et projet industriel')
+  assert.equal(tags.get('og:title'), 'Timmy Weatherhead\u00a0: cours gratuits')
   assert.equal(
     tags.get('og:description'),
-    'Des cours de la 3e à bac\u00a0+5, et les documents d’un projet industriel, étape par étape. Gratuit et sans compte.',
+    'Des cours de la 3e à bac\u00a0+5, avec des exercices corrigés. Gratuit et sans compte.',
   )
   assert.equal(tags.get('og:url'), 'https://timmyweatherhead.github.io/')
 })

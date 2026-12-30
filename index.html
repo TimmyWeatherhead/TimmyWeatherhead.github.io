@@ -12,13 +12,13 @@
     <link rel="canonical" href="https://timmyweatherhead.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Timmy Weatherhead">
-    <meta property="og:title" content="Timmy Weatherhead : cours et projet industriel">
-    <meta property="og:description" content="Des cours de la 3e à bac +5, et les documents d’un projet industriel, étape par étape. Gratuit et sans compte.">
+    <meta property="og:title" content="Timmy Weatherhead : cours gratuits">
+    <meta property="og:description" content="Des cours de la 3e à bac +5, avec des exercices corrigés. Gratuit et sans compte.">
     <meta property="og:url" content="https://timmyweatherhead.github.io/">
     <meta property="og:image" content="https://timmyweatherhead.github.io/site-cours/partage.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Timmy Weatherhead : des cours gratuits et les étapes d’un projet industriel">
+    <meta property="og:image:alt" content="Timmy Weatherhead : des cours gratuits">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="manifest" href="/site-cours/manifest.webmanifest">
@@ -43,7 +43,6 @@
         <a href="/site-cours/s-entrainer">S’entraîner</a>
         <a href="/site-cours/reviser">Réviser</a>
         <a href="/site-cours/recherche">Chercher</a>
-        <a class="header__project" href="/site-cours/projet-industriel">Projet industriel</a>
         <details class="more" id="more">
           <summary class="more__button">Plus</summary>
           <div class="more__panel">
@@ -63,7 +62,6 @@
             <div>
               <p class="more__title" id="more-pages">Autres pages</p>
               <ul aria-labelledby="more-pages">
-                <li><a href="/site-cours/projet-industriel">Projet industriel</a></li>
                 <li><a href="/site-cours/parcours">Parcours</a></li>
                 <li><a href="/site-cours/#tips">Tips</a></li>
                 <li><a href="/site-cours/reviser#mes-donnees">Mes données</a></li>
@@ -116,10 +114,6 @@
             <span class="resume__course"><span class="resume__title" id="resume-title"></span> <span class="resume__place" id="resume-place"></span></span>
             <span class="resume__action">Reprendre</span>
           </a>
-          <a class="pro" href="#projet-industriel">
-            <span class="pro__words"><b>Projet industriel</b> <span>Qui écrit quoi, étape par étape</span></span>
-            <span class="pro__action">Voir<span class="pro__what"> les étapes</span></span>
-          </a>
         </div>
         <nav class="grades" id="grades" aria-labelledby="grades-title" hidden>
           <h2 class="grades__title" id="grades-title">Ou choisis ta classe</h2>
@@ -129,33 +123,6 @@
           <a href="/site-cours/">Voir tous les cours</a>
           <a href="/site-cours/parcours">Suivre un parcours</a>
         </p>
-      </section>
-
-      <section class="industry" id="projet-industriel" aria-labelledby="industry-title">
-        <div class="band">
-          <h2 class="industry__title" id="industry-title">Projet industriel</h2>
-          <p class="industry__lead">Du besoin à la mise en service : qui écrit quoi, étape par étape.</p>
-          <p class="industry__choice" hidden><label for="project-choice">Mon projet</label> <select id="project-choice"></select></p>
-          <ol class="steps" id="project-steps" aria-label="Étapes du projet">
-            <li class="step"><a class="step__link" href="/site-cours/projet-industriel?etape=need">Besoin</a></li>
-            <li class="step"><a class="step__link" href="/site-cours/projet-industriel?etape=specification">Spécification</a></li>
-            <li class="step"><a class="step__link" href="/site-cours/projet-industriel?etape=purchase">Consultation et achat</a></li>
-            <li class="step"><a class="step__link" href="/site-cours/projet-industriel?etape=design">Conception</a></li>
-            <li class="step"><a class="step__link" href="/site-cours/projet-industriel?etape=factory">Fabrication et essais usine</a></li>
-            <li class="step"><a class="step__link" href="/site-cours/projet-industriel?etape=site">Installation sur site</a></li>
-            <li class="step"><a class="step__link" href="/site-cours/projet-industriel?etape=commissioning">Mise en service</a></li>
-            <li class="step"><a class="step__link" href="/site-cours/projet-industriel?etape=closure">Après la mise en service</a></li>
-          </ol>
-          <div class="industry__summary" id="project-summary" aria-live="polite" hidden>
-            <p><strong class="industry__count" id="project-count"></strong> <span id="project-scope"></span></p>
-            <p><strong>À soigner en premier</strong> <span id="project-first"></span></p>
-            <p><strong>À surveiller</strong> <span id="project-watch"></span></p>
-          </div>
-          <div class="industry__end">
-            <a class="industry__open" id="project-open" href="/site-cours/projet-industriel">Ouvrir ce projet</a>
-            <p>Pour chaque document : qui l’écrit, qui le valide, à partir de quoi, et quels cours relire avant de le rédiger.</p>
-          </div>
-        </div>
       </section>
 
       <div class="about">

@@ -152,7 +152,6 @@ a:hover { color: var(--color-violet); }
 }
 .header__nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
 /* The parts of this page, before the entries of the course site: they stay in the footer of a phone. */
-.header__nav .header__project { display: none; }
 .header__nav .header__here { display: none; color: var(--color-muted); }
 
 /* « Plus »: with the entries beside it, every page is in the menu. */
@@ -335,28 +334,6 @@ a:hover { color: var(--color-violet); }
 .resume:hover { color: var(--color-text); }
 .resume:hover .resume__action { text-decoration-thickness: 2px; }
 
-/* On the first screen, the way to the part for professionals, in its colours. */
-.pro {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 1rem;
-  min-height: 44px;
-  margin-top: 0.75rem;
-  padding: 0.5rem 1rem;
-  background: linear-gradient(90deg, var(--color-accent), var(--color-violet));
-  color: var(--color-background);
-  line-height: 1.35;
-  text-decoration: none;
-}
-.pro:hover { color: var(--color-background); }
-.pro__words { flex: 1; min-width: 0; }
-.pro__words > * { display: block; }
-.pro__words b { font-size: min(1em, 5vw); font-weight: 650; }
-.pro__words span { font-size: min(0.9375rem, 3.9vw); }
-.pro__what { display: none; }
-.pro__action { font-weight: 650; text-align: end; text-decoration: underline; text-underline-offset: 3px; }
-
 .grades { margin-top: 1rem; }
 .grades__title { font-size: 1.1875rem; font-weight: 650; }
 .grades__list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.625rem; }
@@ -374,103 +351,6 @@ a:hover { color: var(--color-violet); }
 }
 .grades__link:hover { border-color: var(--color-accent); color: var(--color-accent); }
 .grades__count { color: var(--color-muted); font-size: 0.9375rem; }
-
-/* « Projet industriel »: the part for professionals, the one block of colour under the plan. */
-.industry {
-  padding-block: 1.75rem 3rem;
-  background: linear-gradient(100deg, var(--color-accent), var(--color-violet));
-  color: var(--color-background);
-  scroll-margin-top: 0;
-}
-.industry :focus-visible { outline-color: var(--color-background); }
-.industry__title { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -0.025em; }
-.industry__lead { margin-top: 0.75rem; max-width: 34em; font-size: 1.1875rem; line-height: 1.45; text-wrap: balance; }
-/* One line for the project: the phases are what the part shows. */
-.industry__choice { display: flex; align-items: center; gap: 0.75rem; margin-top: 1rem; }
-/* On a phone, the line is for the project alone; its title is still read aloud. */
-.industry__choice label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.industry__choice select {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 44px;
-  padding: 0.375rem 2.5rem 0.375rem 0.875rem;
-  appearance: none;
-  border: 2px solid var(--color-background);
-  border-radius: 0;
-  background:
-    linear-gradient(45deg, transparent 50%, var(--color-background) 50%) right 1.375rem center / 7px 7px no-repeat,
-    linear-gradient(-45deg, transparent 50%, var(--color-background) 50%) right calc(1.375rem - 7px) center / 7px 7px no-repeat;
-  color: inherit;
-  font: inherit;
-  font-weight: 650;
-  text-overflow: ellipsis;
-  cursor: pointer;
-}
-.industry__choice option { background: var(--color-surface); color: var(--color-text); font-weight: 400; }
-.industry__summary { display: grid; gap: 1rem 2.5rem; margin-top: 1.25rem; line-height: 1.45; }
-.industry__summary strong { display: block; font-weight: 650; }
-.industry__end { display: flex; flex-wrap: wrap; gap: 0.875rem 1.5rem; align-items: center; margin-top: 1.5rem; }
-.industry__end p { flex: 1 1 18rem; max-width: 40em; line-height: 1.45; }
-.industry__open {
-  display: inline-flex;
-  align-items: center;
-  min-height: 52px;
-  padding-inline: 1.375rem;
-  background: var(--color-background);
-  color: var(--color-text);
-  font-size: 1.1875rem;
-  font-weight: 650;
-  text-decoration: none;
-}
-.industry__open:hover { color: var(--color-text); text-decoration: underline; text-underline-offset: 0.2em; }
-
-.steps { --point: 10px; margin: 1.25rem 0 0; padding: 0; list-style: none; }
-.step + .step { margin-top: calc(3px - var(--point)); }
-.step__link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  /* Taller on a tall phone: the eight phases fill the screen. */
-  min-height: max(44px + var(--point), 7.5vh);
-  padding: var(--point) 0.875rem calc(var(--point) - 4px);
-  background: var(--color-background);
-  color: var(--color-text);
-  font-weight: 650;
-  line-height: 1.2;
-  text-decoration: none;
-  clip-path: polygon(0 0, 50% var(--point), 100% 0, 100% calc(100% - var(--point)), 50% 100%, 0 calc(100% - var(--point)));
-}
-.step:first-child .step__link { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--point)), 50% 100%, 0 calc(100% - var(--point))); }
-.step__link:hover { color: var(--color-text); text-decoration: underline; text-underline-offset: 0.2em; }
-/* The shape would cut an outline drawn around it. */
-.step .step__link:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -8px; }
-.step__count { font-size: 1.5rem; font-weight: 300; line-height: 1; }
-
-@media (min-width: 40rem) {
-  .industry__choice label { position: static; width: auto; height: auto; clip-path: none; }
-  .industry__choice select { flex: 0 1 auto; }
-  .pro__what { display: inline; }
-}
-@media (min-width: 64rem) {
-  .industry { padding-block: 3.5rem; }
-  .industry__summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .steps { --point: clamp(18px, 1.5vw, 30px); display: flex; }
-  /* The chevrons stretch when another project is chosen: wide where more is written. */
-  .step { flex: 1 1 0; min-width: max(126px, 6em + 2.6 * var(--point)); font-size: clamp(14px, 1.2vw, max(0.9375rem, min(1.05vw, 3vh))); transition: flex-grow 0.45s cubic-bezier(0.3, 0, 0.1, 1); }
-  .step + .step { margin: 0 0 0 calc(5px - var(--point)); }
-  .step__link, .step:first-child .step__link {
-    flex-direction: column;
-    align-items: flex-start;
-    height: clamp(8.75rem, 26vh, 17rem);
-    padding: 0.75rem calc(var(--point) - 0.25rem) 0.75rem calc(var(--point) + 0.25rem);
-    clip-path: polygon(0 0, calc(100% - var(--point)) 0, 100% 50%, calc(100% - var(--point)) 100%, 0 100%, var(--point) 50%);
-  }
-  .step:first-child .step__link { padding-left: 0.875rem; clip-path: polygon(0 0, calc(100% - var(--point)) 0, 100% 50%, calc(100% - var(--point)) 100%, 0 100%); }
-  .step__count { font-size: clamp(2.375rem, 7vh, 4rem); }
-}
-.industry__choice[hidden], .industry__summary[hidden], .industry__summary [hidden] { display: none; }
-@media (prefers-reduced-motion: reduce) { .step { transition: none; } }
 
 .about { background: var(--color-surface); }
 .about__columns { display: grid; gap: 2.25rem 4rem; padding-block: 3.25rem; }
@@ -506,8 +386,6 @@ a:hover { color: var(--color-violet); }
   .plan { flex-basis: 140px; }
   .resume { margin-top: 0.5rem; padding-block: 0.25rem; }
   .resume__place { display: none; }
-  .pro { margin-top: 0.5rem; padding-block: 0.25rem; }
-  .pro__words span { display: none; }
   .courses__intro { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; overflow: hidden; clip-path: inset(50%); }
 }
 
@@ -516,7 +394,6 @@ a:hover { color: var(--color-violet); }
 @media (min-width: 64rem) {
   :root { --name-size: min(1.1875rem, 1.85vw); --menu-size: min(1.0625rem, 1.65vw); }
   .header__nav { column-gap: 1.225em; margin-right: calc(3.25em - 52px); }
-  .header__nav .header__project { display: inline-flex; }
 }
 
 @media (min-width: 80rem) {

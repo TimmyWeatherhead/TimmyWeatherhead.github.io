@@ -31,10 +31,7 @@ async function createVisit(chrome, address, { reading, display, offline = false 
   const page = await context.newPage()
   const sizeOf = ({ width, height }) => page.setViewportSize({ width, height })
   const settle = async () => {
-    if (!offline) {
-      await page.locator('.plan--proportional').waitFor()
-      await page.locator('#project-choice').waitFor()
-    }
+    if (!offline) await page.locator('.plan--proportional').waitFor()
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(SETTLED_MS)
   }
@@ -73,7 +70,7 @@ function readHomeDisplay() {
     return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size
   }
   const menu = all('.header__nav > a, .more__button')
-  const parts = { 'en-tête': '.header', plan: '.plan', reprise: '.resume', pros: '.pro', étapes: '.steps', projets: '.projects__list' }
+  const parts = { 'en-tête': '.header', plan: '.plan', reprise: '.resume', projets: '.projects__list' }
   /** The header runs from edge to edge: its padding keeps what it shows inside. */
   const inner = (element) => {
     const { left, right } = element.getBoundingClientRect()
@@ -82,20 +79,17 @@ function readHomeDisplay() {
     return { left: left + parseFloat(paddingLeft), right: right - parseFloat(paddingRight) }
   }
   /** A text is cut when it leaves the shape that holds it. */
-  const leaves = (text, frame, margin = 0) => {
+  const leaves = (text, frame) => {
     const range = document.createRange()
     range.selectNode(text.firstChild)
     const outer = frame.getBoundingClientRect()
     return [...range.getClientRects()].some(
       ({ left, right, top, bottom }) =>
-        left < outer.left - 1 || right > outer.right - margin + 1 || top < outer.top - 1 || bottom > outer.bottom + 1,
+        left < outer.left - 1 || right > outer.right + 1 || top < outer.top - 1 || bottom > outer.bottom + 1,
     )
   }
-  const point = (step) => (root.clientWidth >= 1024 ? parseFloat(getComputedStyle(step).getPropertyValue('--point')) / 2 : 0)
   const cut = [
     ...all('.plan__name, .plan__count').filter((text) => leaves(text, text.closest('.plan__link'))),
-    ...all('.step__link > *').filter((text) => leaves(text, text.closest('.step'), point(text))),
-    ...all('.pro__words, .pro__action').filter((text) => leaves(text, text)),
   ]
   return {
     width: root.clientWidth,
@@ -103,7 +97,6 @@ function readHomeDisplay() {
     firstScreenBottom: box('.courses__screen').bottom + scrollY,
     menuRows: Math.max(rowsOf(menu), ...menu.map(textLinesOf)),
     nameRows: linesOf(document.querySelector('.header__name')),
-    processHeight: box('.steps').bottom - box('.industry').top,
     parts: Object.entries(parts).flatMap(([name, selector]) =>
       all(selector).map((element) => ({ name, ...inner(element) })),
     ),
